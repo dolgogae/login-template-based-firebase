@@ -1,0 +1,66 @@
+# ── Dependencies ─────────────────────────────────────────
+node_modules/
+.pnp
+.pnp.js
+
+# ── Environment Variables (절대 커밋 금지) ────────────────
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+# .env.example 파일은 커밋 대상입니다
+
+# ── Build Outputs ─────────────────────────────────────────
+dist/
+out/
+build/
+
+# Next.js
+.next/
+next-env.d.ts
+
+# Expo / React Native
+.expo/
+android/
+ios/
+
+# Firebase Functions
+functions/lib/
+functions/.runtimeconfig.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+pubsub-debug.log
+
+# ── TypeScript ────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── Turbo ─────────────────────────────────────────────────
+.turbo/
+
+# ── OS / Editor ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ── Claude Code ───────────────────────────────────────────
+.claude/
+
+# ── Logs ──────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Test Coverage ─────────────────────────────────────────
+coverage/
+.nyc_output/
