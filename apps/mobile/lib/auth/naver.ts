@@ -1,0 +1,33 @@
+/**
+ * Naver OAuth - Firebase Cloud Function 프록시를 통해 처리
+ * 브라우저로 Naver 인증 → 딥링크로 앱으로 돌아옴 → Firebase Custom Token으로 세션 처리
+ */
+
+import * as WebBrowser from "expo-web-browser";
+import { getAuth, signInWithCustomToken } from "firebase/auth";
+import { getFirebaseApp } from "../firebase/client";
+
+WebBrowser.maybeCompleteAuthSession();
+
+export async function signInWithNaver() {
+  const functionsUrl = process.env.EXPO_PUBLIC_FIREBASE_FUNCTIONS_URL;
+  const redirectScheme = process.env.EXPO_PUBLIC_APP_SCHEME ?? "logintemplate";
+
+  // Cloud Function 로그인 URL (platform=mobile 파라미터로 딥링크 redirect 요청)
+  const naverLoginUrl = `${functionsUrl}/naverAuth/login?platform=mobile&redirect_uri=${redirectScheme}://auth/callback`;
+
+  const result = await WebBrowser.openAuthSessionAsync(
+    naverLoginUrl,
+    `${redirectScheme}://auth/callback`
+  );
+
+  if (result.type === "success" && result.url) {
+    const url = new URL(result.url);
+    const customToken = url.searchParams.get("customToken");
+
+    if (customToken) {
+      const auth = getAuth(getFirebaseApp());
+      await signInWithCustomToken(auth, customToken);
+    }
+  }
+}
